@@ -1,0 +1,1852 @@
+/* ==========================================================================
+   Font Faces
+   ========================================================================== */
+@font-face {
+    font-family: 'Grooving';
+    src: url('../fonts/Grooving%20.otf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: block;
+}
+
+@font-face {
+    font-family: 'Londrina Solid';
+    src: url('../fonts/LondrinaSolid-Thin.ttf') format('truetype');
+    font-weight: 100;
+    font-style: normal;
+    font-display: block;
+}
+
+@font-face {
+    font-family: 'Londrina Solid';
+    src: url('../fonts/LondrinaSolid-Light.ttf') format('truetype');
+    font-weight: 300;
+    font-style: normal;
+    font-display: block;
+}
+
+@font-face {
+    font-family: 'Londrina Solid';
+    src: url('../fonts/LondrinaSolid-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: block;
+}
+
+/* ==========================================================================
+   CSS Variables & Reset
+   ========================================================================== */
+:root {
+    --bg-charcoal: #17191A;
+    --cream-headline: #F6ECC9;
+    --cream-button: #F2E7BF;
+    --text-white-cream: #F5EFE6;
+    --text-dark: #17191A;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+    background-color: var(--bg-charcoal);
+    color: var(--text-white-cream);
+    font-family: 'Londrina Solid', sans-serif;
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+}
+
+/* ==========================================================================
+   Main Page Layout (Desktop Landscape Two-Column Composition)
+   ========================================================================== */
+.verdict-page {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background-color: var(--bg-charcoal);
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    justify-content: space-between;
+    overflow: hidden;
+}
+
+/* ==========================================================================
+   Left Section: Brand Logos + Storytelling + Headline + Verdict CTA
+   ========================================================================== */
+.left-section {
+    position: relative;
+    z-index: 2;
+    width: 57.8%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    /* In the 1024x570 reference, the text column is centered at x = 315px (30.76% of 1024px).
+       With left-section width 57.8% and padding-left 6.8%, the content center lands at 30.8%. */
+    padding: 0 0 0 6.8%;
+}
+
+/* Top-left Logos */
+.brand-header {
+    position: absolute;
+    top: 5.6%;
+    left: 6.9%;
+    z-index: 3;
+}
+
+/* Crops the large transparent padding of logo.png (2910x2641, visible bbox: 320,1010 to 2670,1510)
+   without altering the original image asset */
+.logo-crop {
+    position: relative;
+    width: clamp(185px, 20.1vw, 310px);
+    aspect-ratio: 2350 / 500;
+    overflow: hidden;
+}
+
+.brand-logo {
+    position: absolute;
+    width: 123.83%;
+    height: auto;
+    max-width: none;
+    left: -13.62%;
+    top: -202%;
+    display: block;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+/* Centered Storytelling & Verdict Block */
+.verdict-content {
+    width: 100%;
+    max-width: clamp(440px, 46vw, 720px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-top: 9.4vh;
+}
+
+.story-intro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(14px, 3.3vh, 26px);
+    margin-bottom: clamp(18px, 4.4vh, 36px);
+}
+
+.story-text,
+.supporting-text {
+    font-family: 'Londrina Solid', sans-serif;
+    font-weight: 300;
+    font-size: clamp(0.78rem, 1.33vw, 1.15rem);
+    line-height: 1.24;
+    letter-spacing: 0.015em;
+    color: var(--text-white-cream);
+}
+
+.verdict-headline {
+    font-family: 'Grooving', serif;
+    font-weight: normal;
+    font-size: clamp(1.85rem, 4.35vw, 3.85rem);
+    line-height: 1.02;
+    letter-spacing: 0.01em;
+    color: var(--cream-headline);
+    text-transform: uppercase;
+    white-space: nowrap;
+    margin-bottom: clamp(24px, 6.8vh, 54px);
+}
+
+.supporting-text {
+    margin-bottom: clamp(20px, 5.1vh, 42px);
+}
+
+/* Submit Your Verdict Button (Double-bordered cream rectangle matching reference) */
+.cta-wrapper {
+    display: flex;
+    justify-content: center;
+}
+
+.verdict-btn {
+    appearance: none;
+    background-color: var(--bg-charcoal);
+    border: clamp(2.5px, 0.29vw, 3.5px) solid var(--cream-button);
+    padding: clamp(2.5px, 0.29vw, 3.5px);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.verdict-btn-inner {
+    background-color: var(--cream-button);
+    color: var(--text-dark);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(6px, 0.78vw, 11px);
+    padding: clamp(6px, 0.72vw, 10px) clamp(13px, 1.65vw, 22px);
+}
+
+.verdict-btn-label {
+    font-family: 'Grooving', serif;
+    font-weight: normal;
+    font-size: clamp(0.95rem, 1.85vw, 1.55rem);
+    line-height: 1;
+    letter-spacing: 0.025em;
+    color: var(--text-dark);
+    text-transform: uppercase;
+    transform: translateY(0.04em);
+}
+
+.verdict-btn-arrow {
+    width: clamp(12px, 1.38vw, 18px);
+    height: auto;
+    color: var(--text-dark);
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+}
+
+.verdict-btn:hover {
+    filter: brightness(1.05);
+    box-shadow: 0 0 18px rgba(242, 231, 191, 0.22);
+}
+
+.verdict-btn:hover .verdict-btn-arrow {
+    transform: translateX(3px);
+}
+
+.verdict-btn:active {
+    transform: scale(0.98);
+}
+
+.verdict-btn:focus-visible {
+    outline: 2px solid var(--cream-headline);
+    outline-offset: 4px;
+}
+
+/* ==========================================================================
+   Right Section: Interrogation Spotlight & Abam Character
+   ========================================================================== */
+.right-section {
+    position: relative;
+    z-index: 1;
+    width: 42.2%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    pointer-events: none;
+}
+
+/* Unified stage locking spotlight.png, abamdark.png, and abamhome.png to the exact
+   1024x570 reference geometry (Spotlight visible cone: x=592..943, y=0..545; w=351, h=570) */
+.spotlight-scene {
+    position: relative;
+    width: min(81.3%, calc(100vh * 351 / 570));
+    width: min(81.3%, calc(100dvh * 351 / 570));
+    aspect-ratio: 351 / 570;
+    margin-right: 4.5%;
+    flex-shrink: 0;
+}
+
+.spotlight-beam {
+    position: absolute;
+    width: 141.94%;
+    height: auto;
+    max-width: none;
+    left: -21.45%;
+    top: -7.02%;
+    z-index: 1;
+    user-select: none;
+    -webkit-user-drag: none;
+    will-change: opacity, filter;
+}
+
+.character-stage {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+}
+
+.abam-img {
+    position: absolute;
+    width: 141.94%;
+    height: auto;
+    max-width: none;
+    left: -20.09%;
+    top: 25.35%;
+    user-select: none;
+    -webkit-user-drag: none;
+    will-change: opacity, filter;
+}
+
+/* Sub-pixel alignment so abamdark.png overlays abamhome.png without shifting during fade */
+.abam-dark {
+    z-index: 1;
+    transform: translate(-0.96%, -0.47%);
+}
+
+.abam-lit {
+    z-index: 2;
+}
+
+/* ==========================================================================
+   Spotlight & Character Animation States
+   ========================================================================== */
+
+/* 1. INITIAL STATE: Spotlight OFF, Abam dark & nearly blending with background */
+.spotlight-scene[data-state="off"] .spotlight-beam {
+    opacity: 0;
+    filter: brightness(0.35);
+}
+
+.spotlight-scene[data-state="off"] .abam-dark {
+    opacity: 0.42;
+    filter: brightness(0.38);
+}
+
+.spotlight-scene[data-state="off"] .abam-lit {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* 2. FLICKERING TRANSITION: Interrogation lamp warming up with varied pulses (2.6s) */
+.spotlight-scene[data-state="flickering"] .spotlight-beam {
+    animation: spotlightFlicker 2.6s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+}
+
+.spotlight-scene[data-state="flickering"] .abam-dark {
+    animation: abamDarkFlicker 2.6s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+}
+
+.spotlight-scene[data-state="flickering"] .abam-lit {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* 3. SPOTLIGHT ON: Stable beam with subtle glow + smooth crossfade from abamdark to abamhome */
+.spotlight-scene[data-state="on"] .spotlight-beam {
+    opacity: 1;
+    filter: brightness(1.03) drop-shadow(0 0 22px rgba(242, 231, 191, 0.14));
+    transition: opacity 0.6s ease-out, filter 0.6s ease-out;
+}
+
+.spotlight-scene[data-state="on"] .abam-dark {
+    opacity: 0;
+    filter: brightness(1);
+    transition: opacity 0.85s ease-in-out, filter 0.85s ease-in-out;
+}
+
+.spotlight-scene[data-state="on"] .abam-lit {
+    visibility: visible;
+    opacity: 1;
+    filter: brightness(1.02);
+    transition: opacity 0.85s ease-in-out, visibility 0s linear 0s;
+}
+
+/* Keyframes for realistic interrogation spotlight startup */
+@keyframes spotlightFlicker {
+    0% {
+        opacity: 0;
+        filter: brightness(0.35);
+    }
+    /* First brief low-intensity spark */
+    9% {
+        opacity: 0.34;
+        filter: brightness(0.85) drop-shadow(0 0 10px rgba(242, 231, 191, 0.08));
+    }
+    15% {
+        opacity: 0.08;
+        filter: brightness(0.5);
+    }
+    24% {
+        opacity: 0;
+        filter: brightness(0.35);
+    }
+    /* Pause in darkness before second attempt */
+    35% {
+        opacity: 0;
+        filter: brightness(0.4);
+    }
+    /* Second stronger double-pulse */
+    42% {
+        opacity: 0.68;
+        filter: brightness(1.06) drop-shadow(0 0 18px rgba(242, 231, 191, 0.16));
+    }
+    49% {
+        opacity: 0.18;
+        filter: brightness(0.7);
+    }
+    56% {
+        opacity: 0.82;
+        filter: brightness(1.12) drop-shadow(0 0 24px rgba(242, 231, 191, 0.22));
+    }
+    /* Brief drop out */
+    64% {
+        opacity: 0.05;
+        filter: brightness(0.45);
+    }
+    72% {
+        opacity: 0.05;
+        filter: brightness(0.45);
+    }
+    /* Third high-intensity catch & slight dip before stabilizing */
+    80% {
+        opacity: 0.94;
+        filter: brightness(1.16) drop-shadow(0 0 28px rgba(242, 231, 191, 0.25));
+    }
+    87% {
+        opacity: 0.42;
+        filter: brightness(0.85) drop-shadow(0 0 12px rgba(242, 231, 191, 0.1));
+    }
+    /* Stabilizes ON */
+    95% {
+        opacity: 1;
+        filter: brightness(1.08) drop-shadow(0 0 25px rgba(242, 231, 191, 0.18));
+    }
+    100% {
+        opacity: 1;
+        filter: brightness(1.03) drop-shadow(0 0 22px rgba(242, 231, 191, 0.14));
+    }
+}
+
+/* Synchronized reaction on abamdark.png during the lamp flickering phase */
+@keyframes abamDarkFlicker {
+    0% {
+        opacity: 0.42;
+        filter: brightness(0.38);
+    }
+    9% {
+        opacity: 0.72;
+        filter: brightness(0.68);
+    }
+    15% {
+        opacity: 0.48;
+        filter: brightness(0.45);
+    }
+    24% {
+        opacity: 0.42;
+        filter: brightness(0.38);
+    }
+    35% {
+        opacity: 0.42;
+        filter: brightness(0.38);
+    }
+    42% {
+        opacity: 0.9;
+        filter: brightness(0.88);
+    }
+    49% {
+        opacity: 0.58;
+        filter: brightness(0.55);
+    }
+    56% {
+        opacity: 0.96;
+        filter: brightness(0.95);
+    }
+    64% {
+        opacity: 0.45;
+        filter: brightness(0.42);
+    }
+    72% {
+        opacity: 0.45;
+        filter: brightness(0.42);
+    }
+    80% {
+        opacity: 1;
+        filter: brightness(1.02);
+    }
+    87% {
+        opacity: 0.74;
+        filter: brightness(0.72);
+    }
+    95% {
+        opacity: 1;
+        filter: brightness(1.05);
+    }
+    100% {
+        opacity: 1;
+        filter: brightness(1);
+    }
+}
+
+/* ==========================================================================
+   Responsive Design: Tablet (768px – 1024px)
+   ========================================================================== */
+@media (max-width: 1024px) and (min-width: 768px) {
+    .left-section {
+        width: 56%;
+        padding: 6.5rem 1.25rem 3rem 3.5%;
+    }
+
+    .brand-header {
+        top: 4.5%;
+        left: 5.5%;
+    }
+
+    .logo-crop {
+        width: clamp(165px, 21vw, 220px);
+    }
+
+    .verdict-headline {
+        font-size: clamp(1.55rem, 3.45vw, 2.25rem);
+    }
+
+    .story-text,
+    .supporting-text {
+        font-size: clamp(0.78rem, 1.35vw, 0.95rem);
+    }
+
+    .right-section {
+        width: 44%;
+        align-items: center;
+    }
+
+    .spotlight-scene {
+        width: min(88%, calc(92vh * 351 / 570));
+        margin-right: 2%;
+        align-self: flex-start;
+    }
+}
+
+/* ==========================================================================
+   Responsive Design: Mobile (<= 767px)
+   Vertical stack: Logos -> Storytelling & Button -> Full Spotlight & Abam
+   ========================================================================== */
+@media (max-width: 767px) {
+    .verdict-page {
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        min-height: 100vh;
+        min-height: 100dvh;
+    }
+
+    .left-section {
+        width: 100%;
+        min-height: auto;
+        padding: 1.75rem 1.25rem 1.5rem;
+        align-items: center;
+    }
+
+    .brand-header {
+        position: relative;
+        top: auto;
+        left: auto;
+        align-self: flex-start;
+        margin-bottom: 2.25rem;
+    }
+
+    .logo-crop {
+        width: clamp(165px, 46vw, 215px);
+    }
+
+    .verdict-content {
+        max-width: 100%;
+        margin-top: 0;
+    }
+
+    .story-intro {
+        gap: 0.85rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .story-text,
+    .supporting-text {
+        font-size: clamp(0.88rem, 3.6vw, 1.02rem);
+        line-height: 1.35;
+    }
+
+    .verdict-headline {
+        font-size: clamp(1.45rem, 6.8vw, 2.15rem);
+        white-space: normal;
+        max-width: 18ch;
+        margin-bottom: 1.5rem;
+    }
+
+    .supporting-text {
+        margin-bottom: 1.65rem;
+    }
+
+    .verdict-btn-inner {
+        padding: 0.55rem 1.15rem;
+        gap: 0.5rem;
+    }
+
+    .verdict-btn-label {
+        font-size: clamp(0.95rem, 3.9vw, 1.1rem);
+    }
+
+    .verdict-btn-arrow {
+        width: 17px;
+    }
+
+    .right-section {
+        width: 100%;
+        min-height: auto;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        padding: 0 1rem 2.25rem;
+        overflow: hidden;
+    }
+
+    .spotlight-scene {
+        width: min(74vw, 290px);
+        aspect-ratio: 351 / 570;
+        margin-right: 0;
+    }
+}
+
+
+/* ==========================================================================
+   Utility Classes
+   ========================================================================== */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.brand-link {
+    display: inline-block;
+    text-decoration: none;
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+}
+
+/* ==========================================================================
+   SPA Section Management
+   Only the active section is visible
+   ========================================================================== */
+.page-section {
+    display: none !important;
+}
+
+.page-section.is-active {
+    display: flex !important;
+}
+
+/* ==========================================================================
+   Page 2: Identify The Culprit (identify.html)
+   ========================================================================== */
+.culprit-page {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background-color: var(--bg-charcoal);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    overflow: hidden;
+}
+
+/* Top-left logo on Page 2 matches Page 1 position (x=4.0%, y=5.6% in 1024x575 ref) */
+.culprit-brand-header {
+    position: absolute;
+    top: 5.6%;
+    left: 4.0%;
+    z-index: 4;
+}
+
+/* Center Spotlight Backdrop */
+.center-spotlight-wrapper {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.center-spotlight-scene {
+    position: relative;
+    width: min(34.1vw, calc(100vh * 349 / 561));
+    width: min(34.1vw, calc(100dvh * 349 / 561));
+    min-width: 290px;
+    aspect-ratio: 349 / 561;
+    flex-shrink: 0;
+}
+
+.center-spotlight-beam {
+    position: absolute;
+    width: 141.94%;
+    height: auto;
+    max-width: none;
+    left: -21.45%;
+    top: -7.02%;
+    display: block;
+    user-select: none;
+    -webkit-user-drag: none;
+    filter: brightness(1.02) drop-shadow(0 0 22px rgba(242, 231, 191, 0.12));
+}
+
+/* Interactive Stage Inside Spotlight */
+.culprit-stage {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 960px;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    /* In 1024x575 reference, "Identify The Culprit" starts at y=163px (28.35% of height) */
+    padding: 28.2vh 1.25rem 4vh;
+}
+
+.culprit-intro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: clamp(16px, 4.4vh, 34px);
+}
+
+.culprit-title {
+    font-family: 'Grooving', serif;
+    font-weight: normal;
+    font-size: clamp(1.5rem, 2.5vw, 2.35rem);
+    line-height: 1.05;
+    letter-spacing: 0.015em;
+    color: var(--cream-headline);
+    margin-bottom: clamp(8px, 2.1vh, 16px);
+}
+
+.culprit-subtitle {
+    font-family: 'Londrina Solid', sans-serif;
+    font-weight: 300;
+    font-size: clamp(0.76rem, 1.25vw, 1.08rem);
+    line-height: 1.24;
+    letter-spacing: 0.02em;
+    color: var(--text-white-cream);
+}
+
+/* Torn Paper Form Card (433x171 in 1024x575 ref -> 42.3vw, aspect-ratio 433/171) */
+.paper-card {
+    position: relative;
+    width: clamp(320px, 42.3vw, 560px);
+    aspect-ratio: 433 / 171;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Crops transparent padding around paper1.png (2910x2641, visible bbox: 205,820 to 2715,1820) */
+.paper-card-bg {
+    position: absolute;
+    width: 115.94%;
+    height: auto;
+    max-width: none;
+    left: -8.17%;
+    top: -82.0%;
+    z-index: 1;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.accusation-form {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 3.1% 6% 3.2%;
+    text-align: center;
+}
+
+.paper-prompt {
+    font-family: 'Londrina Solid', sans-serif;
+    font-weight: 400;
+    font-size: clamp(0.62rem, 1.0vw, 0.9rem);
+    line-height: 1.1;
+    letter-spacing: 0.03em;
+    color: var(--text-dark);
+    text-transform: uppercase;
+    margin-bottom: 6.8%;
+}
+
+.paper-heading {
+    font-family: 'Grooving', serif;
+    font-weight: normal;
+    font-size: clamp(1.08rem, 1.92vw, 1.72rem);
+    line-height: 1;
+    letter-spacing: 0.015em;
+    color: var(--text-dark);
+    text-transform: uppercase;
+    margin-bottom: 2.8%;
+}
+
+.input-wrapper {
+    position: relative;
+    width: 47.2%;
+    min-width: 185px;
+    margin-bottom: 4.1%;
+}
+
+.validation-error-msg {
+    position: absolute;
+    top: calc(100% + 2px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: 88vw;
+    font-family: 'Londrina Solid', sans-serif;
+    font-weight: 400;
+    font-size: clamp(0.58rem, 0.85vw, 0.78rem);
+    line-height: 1.1;
+    letter-spacing: 0.02em;
+    color: #ED1C23;
+    text-align: center;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.validation-error-msg[hidden] {
+    display: none;
+}
+
+.suspect-input {
+    width: 100%;
+    height: clamp(22px, 2.28vw, 31px);
+    padding: 0 clamp(8px, 0.9vw, 12px);
+    background-color: rgba(255, 238, 205, 0.35);
+    border: 1px solid #3A3832;
+    border-radius: 5px;
+    font-family: 'Londrina Solid', sans-serif;
+    font-weight: 300;
+    font-size: clamp(0.68rem, 1.0vw, 0.92rem);
+    letter-spacing: 0.02em;
+    color: var(--text-dark);
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.suspect-input::placeholder {
+    color: #3B372F;
+    opacity: 0.88;
+}
+
+.suspect-input:focus {
+    border-color: #17191A;
+    background-color: rgba(255, 245, 222, 0.65);
+    box-shadow: 0 0 0 2px rgba(23, 25, 26, 0.12);
+}
+
+/* Red Submit Accusation Button (Double-bordered #ED1C23 rectangle matching reference) */
+.accusation-cta-wrapper {
+    display: flex;
+    justify-content: center;
+}
+
+.accusation-btn {
+    appearance: none;
+    background-color: transparent;
+    border: clamp(1.8px, 0.22vw, 2.8px) solid #ED1C23;
+    padding: clamp(1.5px, 0.19vw, 2.5px);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease, opacity 0.2s ease;
+}
+
+.accusation-btn-inner {
+    background-color: #ED1C23;
+    color: #FFF7E8;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(5px, 0.65vw, 9px);
+    padding: clamp(4px, 0.48vw, 7px) clamp(10px, 1.22vw, 17px);
+}
+
+.accusation-btn-label {
+    font-family: 'Grooving', serif;
+    font-weight: normal;
+    font-size: clamp(0.84rem, 1.45vw, 1.28rem);
+    line-height: 1;
+    letter-spacing: 0.02em;
+    color: #FFF7E8;
+    text-transform: uppercase;
+    transform: translateY(0.04em);
+}
+
+.accusation-btn-arrow {
+    width: clamp(11px, 1.15vw, 16px);
+    height: auto;
+    color: #FFF7E8;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+}
+
+.accusation-btn:not(:disabled):hover {
+    filter: brightness(1.06);
+    box-shadow: 0 3px 12px rgba(237, 28, 35, 0.28);
+}
+
+.accusation-btn:not(:disabled):hover .accusation-btn-arrow {
+    transform: translateX(3px);
+}
+
+.accusation-btn:not(:disabled):active {
+    transform: scale(0.98);
+}
+
+.accusation-btn:disabled {
+    cursor: not-allowed;
+}
+
+.accusation-btn:focus-visible {
+    outline: 2px solid var(--text-dark);
+    outline-offset: 3px;
+}
+
+/* ==========================================================================
+   Page 2 Responsive Design: Tablet (768px – 1024px)
+   ========================================================================== */
+@media (max-width: 1024px) and (min-width: 768px) {
+    .center-spotlight-scene {
+        width: min(44vw, calc(100vh * 345 / 575));
+    }
+
+    .paper-card {
+        width: clamp(380px, 52vw, 480px);
+    }
+
+    .culprit-title {
+        font-size: clamp(1.55rem, 3.1vw, 2.05rem);
+    }
+
+    .culprit-subtitle {
+        font-size: clamp(0.82rem, 1.5vw, 0.98rem);
+    }
+
+    .paper-prompt {
+        font-size: clamp(0.68rem, 1.2vw, 0.82rem);
+    }
+
+    .paper-heading {
+        font-size: clamp(1.18rem, 2.3vw, 1.5rem);
+    }
+
+    .suspect-input {
+        height: 27px;
+        font-size: 0.82rem;
+    }
+
+    .accusation-btn-label {
+        font-size: clamp(0.92rem, 1.75vw, 1.12rem);
+    }
+}
+
+/* ==========================================================================
+   Page 2 Responsive Design: Mobile (<= 767px)
+   ========================================================================== */
+@media (max-width: 767px) {
+    .culprit-brand-header {
+        position: relative;
+        top: auto;
+        left: auto;
+        align-self: flex-start;
+        padding: 1.5rem 1.25rem 0;
+    }
+
+    .center-spotlight-scene {
+        width: min(88vw, 350px);
+        min-width: 0;
+    }
+
+    .culprit-stage {
+        min-height: auto;
+        padding: 4.5rem 1rem 3rem;
+    }
+
+    .culprit-intro {
+        margin-bottom: 1.5rem;
+    }
+
+    .culprit-title {
+        font-size: clamp(1.6rem, 7vw, 2.05rem);
+        margin-bottom: 0.6rem;
+    }
+
+    .culprit-subtitle {
+        font-size: clamp(0.86rem, 3.6vw, 0.98rem);
+        line-height: 1.32;
+    }
+
+    .paper-card {
+        width: min(92vw, 390px);
+        aspect-ratio: 433 / 185;
+    }
+
+    .accusation-form {
+        padding: 3.5% 5% 3%;
+    }
+
+    .paper-prompt {
+        font-size: clamp(0.62rem, 2.65vw, 0.76rem);
+        margin-bottom: 5.2%;
+    }
+
+    .paper-heading {
+        font-size: clamp(1.08rem, 4.8vw, 1.38rem);
+        margin-bottom: 2.8%;
+    }
+
+    .input-wrapper {
+        width: 58%;
+        min-width: 175px;
+        margin-bottom: 3.8%;
+    }
+
+    .suspect-input {
+        height: 26px;
+        font-size: 0.78rem;
+    }
+
+    .accusation-btn-inner {
+        padding: 5px 11px;
+    }
+
+    .accusation-btn-label {
+        font-size: clamp(0.84rem, 3.6vw, 1.02rem);
+    }
+}
+
+
+/* ==========================================================================
+   Page 3: Final Accusation Confirmation (confirm.html)
+   ========================================================================== */
+.confirm-page {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background-color: var(--bg-charcoal);
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    justify-content: space-between;
+    overflow: hidden;
+    cursor: pointer;
+    user-select: none;
+    outline: none;
+}
+
+.confirm-brand-header {
+    position: absolute;
+    top: 5.6%;
+    left: 4.0%;
+    z-index: 5;
+}
+
+/* Left Column: Speech Bubble + "tap to continue" */
+.confirm-left-section {
+    position: relative;
+    z-index: 3;
+    width: 53%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding-top: 19.2vh;
+    padding-left: 9.57%;
+}
+
+.speech-bubble-group {
+    width: clamp(300px, 43.3vw, 620px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.speech-bubble-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 444 / 201;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.speech-bubble-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
+}
+
+/* Centered inside the main oval body (426 / 444 = 95.95% of total SVG width) */
+.speech-bubble-text {
+    position: relative;
+    z-index: 2;
+    width: 95.95%;
+    margin-right: auto;
+    padding: 0 7%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-family: 'Londrina Solid', sans-serif;
+    font-weight: 400;
+    font-size: clamp(1.5rem, 3.35vw, 3.15rem);
+    line-height: 1.16;
+    letter-spacing: 0.015em;
+    color: var(--text-dark);
+    text-transform: uppercase;
+}
+
+.bubble-prefix,
+.bubble-suspect {
+    display: block;
+}
+
+.tap-continue-text {
+    width: 95.95%;
+    margin-right: auto;
+    margin-top: clamp(18px, 5.1vh, 36px);
+    text-align: center;
+    font-family: 'Londrina Solid', sans-serif;
+    font-weight: 100;
+    font-size: clamp(0.88rem, 1.45vw, 1.28rem);
+    line-height: 1.1;
+    letter-spacing: 0.03em;
+    color: rgba(245, 239, 230, 0.56);
+    transition: color 0.25s ease, transform 0.25s ease;
+    animation: tapPulse 2.4s ease-in-out infinite;
+}
+
+.confirm-page:hover .speech-bubble-container {
+    transform: translateY(-2px);
+}
+
+.confirm-page:hover .tap-continue-text,
+.confirm-page:focus-visible .tap-continue-text {
+    color: rgba(245, 239, 230, 0.88);
+}
+
+@keyframes tapPulse {
+    0%, 100% {
+        opacity: 0.72;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+/* Right Column: Zoomed Spotlight & Pointing Abam */
+.confirm-right-section {
+    position: relative;
+    z-index: 2;
+    width: 47%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    pointer-events: none;
+}
+
+/* Locked stage matching the 1024x583 reference geometry (x=538..1024, y=0..583 -> 486x583) */
+.confirm-spotlight-stage {
+    position: relative;
+    width: min(100%, calc(100vh * 486 / 583));
+    width: min(100%, calc(100dvh * 486 / 583));
+    aspect-ratio: 486 / 583;
+    flex-shrink: 0;
+}
+
+.confirm-spotlight-beam {
+    position: absolute;
+    width: 281.30%;
+    height: auto;
+    max-width: none;
+    left: -94.65%;
+    top: -9.67%;
+    z-index: 1;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.confirm-abam-img {
+    position: absolute;
+    width: 128.73%;
+    height: auto;
+    max-width: none;
+    left: -18.27%;
+    bottom: -7.19%;
+    z-index: 2;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+/* ==========================================================================
+   Page 3 Responsive Design: Tablet (768px – 1024px)
+   ========================================================================== */
+@media (max-width: 1024px) and (min-width: 768px) {
+    .confirm-left-section {
+        width: 52%;
+        padding-top: 20vh;
+        padding-left: 6.5%;
+    }
+
+    .speech-bubble-group {
+        width: clamp(290px, 45vw, 440px);
+    }
+
+    .speech-bubble-text {
+        font-size: clamp(1.35rem, 3.2vw, 2.2rem);
+    }
+
+    .confirm-right-section {
+        width: 48%;
+    }
+
+    .confirm-spotlight-stage {
+        width: min(100%, calc(92vh * 486 / 583));
+    }
+}
+
+/* ==========================================================================
+   Page 3 Responsive Design: Mobile (<= 767px)
+   ========================================================================== */
+@media (max-width: 767px) {
+    .confirm-page {
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .confirm-brand-header {
+        position: relative;
+        top: auto;
+        left: auto;
+        align-self: flex-start;
+        padding: 1.5rem 1.25rem 0;
+    }
+
+    .confirm-left-section {
+        width: 100%;
+        min-height: auto;
+        padding: 1.75rem 1.25rem 0.5rem;
+        align-items: center;
+    }
+
+    .speech-bubble-group {
+        width: min(88vw, 370px);
+    }
+
+    .speech-bubble-text {
+        font-size: clamp(1.35rem, 6.2vw, 1.85rem);
+    }
+
+    .tap-continue-text {
+        margin-top: 1.1rem;
+        font-size: clamp(0.9rem, 3.8vw, 1.05rem);
+    }
+
+    .confirm-right-section {
+        width: 100%;
+        min-height: auto;
+        justify-content: center;
+        align-items: flex-end;
+        overflow: hidden;
+        padding-top: 0.5rem;
+    }
+
+    .confirm-spotlight-stage {
+        width: min(86vw, 350px);
+        aspect-ratio: 486 / 583;
+    }
+}
+
+
+/* ==========================================================================
+   Page 4: Investigation Result & Typewriter Report (result.html)
+   ========================================================================== */
+.result-page {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    background-color: var(--bg-charcoal);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    overflow: hidden;
+    user-select: none;
+}
+
+.result-page[data-typing-complete="true"] {
+    cursor: pointer;
+}
+
+.result-brand-header {
+    position: absolute;
+    top: 5.6%;
+    left: 4.0%;
+    z-index: 6;
+}
+
+/* Center Spotlight Behind the Report Paper */
+.result-spotlight-wrapper {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.result-spotlight-scene {
+    position: relative;
+    width: min(89.4vw, calc(100vh * 915 / 574));
+    width: min(89.4vw, calc(100dvh * 915 / 574));
+    aspect-ratio: 2910 / 3610;
+    margin-top: -6.6vh;
+    margin-right: 1.2%;
+    flex-shrink: 0;
+}
+
+.result-spotlight-beam {
+    width: 100%;
+    height: auto;
+    display: block;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+/* Main Stage Holding the Paper, Abam, Stamp, and "tap to continue" */
+.result-stage {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 16.3vh;
+}
+
+/* Resolved letter sits slightly higher (y=70 in 573 ref = 12.2vh) to fit 8 paragraphs */
+.result-page[data-outcome="abam"] .result-stage {
+    padding-top: 12.2vh;
+}
+
+.result-paper-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Square Torn Cream Paper (435x454 in 1024x574 ref -> aspect-ratio 1770 / 1860) */
+.result-paper-card {
+    position: relative;
+    width: min(42.5vw, calc(79vh * 1770 / 1860));
+    width: min(42.5vw, calc(79dvh * 1770 / 1860));
+    min-width: 310px;
+    aspect-ratio: 1770 / 1860;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.result-page[data-outcome="abam"] .result-paper-card {
+    width: min(42.2vw, calc(81vh * 1770 / 1860));
+    width: min(42.2vw, calc(81dvh * 1770 / 1860));
+}
+
+/* Crops transparent margin of paper2.png (2910x2641, bbox: 600,300 to 2370,2160) */
+.result-paper-bg {
+    position: absolute;
+    width: 164.41%;
+    height: auto;
+    max-width: none;
+    left: -33.90%;
+    top: -16.13%;
+    z-index: 1;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+/* Typewriter Text Content Inside the Paper */
+.result-report-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    padding: 5.5% 7.5% 18%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: center;
+}
+
+.result-page[data-outcome="abam"] .result-report-content {
+    padding: 6.4% 7.5% 16%;
+}
+
+/* Outlined Grooving Title: "CASE UPDATE: INVESTIGATION FAILED" */
+.result-report-heading {
+    font-family: 'Grooving', serif;
+    font-weight: normal;
+    font-size: clamp(1.18rem, 2.38vw, 2.15rem);
+    line-height: 1.05;
+    letter-spacing: 0.015em;
+    color: var(--cream-headline);
+    text-transform: uppercase;
+    white-space: nowrap;
+    margin-bottom: 5.2%;
+    paint-order: stroke fill;
+    -webkit-text-stroke: clamp(5px, 0.68vw, 8.5px) var(--text-dark);
+    stroke-linejoin: round;
+    text-shadow:
+        -2px -2px 0 var(--text-dark),
+         2px -2px 0 var(--text-dark),
+        -2px  2px 0 var(--text-dark),
+         2px  2px 0 var(--text-dark),
+         0    3px 0 var(--text-dark);
+}
+
+.result-report-heading[hidden] {
+    display: none;
+}
+
+.result-report-body {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(6px, 1.75vh, 13px);
+}
+
+.result-page[data-outcome="abam"] .result-report-body {
+    gap: clamp(5px, 1.48vh, 11px);
+}
+
+.result-paragraph {
+    font-family: 'Londrina Solid', sans-serif;
+    font-weight: 300;
+    font-size: clamp(0.66rem, 1.04vw, 0.94rem);
+    line-height: 1.22;
+    letter-spacing: 0.015em;
+    color: var(--text-dark);
+    text-align: center;
+    white-space: pre-line;
+}
+
+.result-paragraph.is-bold {
+    font-weight: 400;
+    -webkit-text-stroke: 0.25px var(--text-dark);
+}
+
+/* Character-by-character typewriter visibility (prevents horizontal line jiggle) */
+.type-char {
+    opacity: 0;
+}
+
+.type-char.is-typed {
+    opacity: 1;
+}
+
+/* Red Case Status Stamp at Bottom-Right of Paper */
+.result-stamp-wrapper {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    opacity: 0;
+    transform: scale(1.18) rotate(-3deg);
+    transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.result-page[data-typing-complete="true"] .result-stamp-wrapper {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+}
+
+/* Unresolved stamp crop (bbox: 570,855 to 1965,1530 -> w=1395, h=675) */
+.result-stamp-crop {
+    position: absolute;
+    width: 55.63%;
+    aspect-ratio: 1395 / 675;
+    right: -1.84%;
+    bottom: -0.22%;
+    overflow: hidden;
+}
+
+.result-stamp-img {
+    position: absolute;
+    width: 208.60%;
+    height: auto;
+    max-width: none;
+    left: -40.86%;
+    top: -126.67%;
+    display: block;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+/* Resolved stamp crop (bbox: 810,930 to 2040,1530 -> w=1230, h=600) */
+.result-page[data-outcome="abam"] .result-stamp-crop {
+    width: 49.31%;
+    aspect-ratio: 1230 / 600;
+    right: -3.24%;
+    bottom: -1.95%;
+}
+
+.result-page[data-outcome="abam"] .result-stamp-img {
+    width: 236.59%;
+    left: -65.85%;
+    top: -155.00%;
+}
+
+/* Abam Shocked Illustration at Bottom-Left of Paper (bbox: 675,540 to 2115,2400 -> w=1440, h=1860) */
+.result-abam-wrapper {
+    position: absolute;
+    width: 31.03%;
+    aspect-ratio: 1440 / 1860;
+    left: -12.64%;
+    top: 70.04%;
+    z-index: 4;
+    pointer-events: none;
+}
+
+.result-abam-img {
+    position: absolute;
+    width: 202.08%;
+    height: auto;
+    max-width: none;
+    left: -46.88%;
+    top: -29.03%;
+    display: block;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+/* "tap to continue" to the Right of the Paper */
+.result-tap-continue {
+    position: absolute;
+    left: calc(100% + clamp(16px, 2.2vw, 32px));
+    top: 61.5%;
+    white-space: nowrap;
+    font-family: 'Londrina Solid', sans-serif;
+    font-weight: 100;
+    font-size: clamp(0.88rem, 1.45vw, 1.28rem);
+    line-height: 1.1;
+    letter-spacing: 0.03em;
+    color: rgba(245, 239, 230, 0.35);
+    transition: color 0.3s ease, opacity 0.3s ease;
+}
+
+.result-page[data-typing-complete="true"] .result-tap-continue {
+    color: rgba(245, 239, 230, 0.62);
+    animation: tapPulse 2.4s ease-in-out infinite;
+}
+
+.result-page[data-typing-complete="true"]:hover .result-tap-continue {
+    color: rgba(245, 239, 230, 0.92);
+}
+
+/* ==========================================================================
+   Page 4 Responsive Design: Tablet (768px – 1024px)
+   ========================================================================== */
+@media (max-width: 1024px) and (min-width: 768px) {
+    .result-paper-card,
+    .result-page[data-outcome="abam"] .result-paper-card {
+        width: min(52vw, calc(76vh * 1770 / 1860));
+    }
+
+    .result-report-heading {
+        font-size: clamp(1.15rem, 2.75vw, 1.65rem);
+    }
+
+    .result-paragraph {
+        font-size: clamp(0.68rem, 1.28vw, 0.85rem);
+    }
+
+    .result-tap-continue {
+        left: calc(100% + 14px);
+        font-size: 1rem;
+    }
+}
+
+/* ==========================================================================
+   Page 4 Responsive Design: Mobile (<= 767px)
+   ========================================================================== */
+@media (max-width: 767px) {
+    .result-page {
+        height: auto;
+        min-height: 100vh;
+        min-height: 100dvh;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    .result-brand-header {
+        position: relative;
+        top: auto;
+        left: auto;
+        align-self: flex-start;
+        padding: 1.25rem 1.25rem 0;
+    }
+
+    .result-stage,
+    .result-page[data-outcome="abam"] .result-stage {
+        height: auto;
+        padding: 1.5rem 1rem 4.5rem;
+    }
+
+    .result-paper-wrapper {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .result-paper-card,
+    .result-page[data-outcome="abam"] .result-paper-card {
+        width: min(90vw, 390px);
+        min-width: 0;
+        aspect-ratio: 1770 / 1920;
+    }
+
+    .result-report-heading {
+        font-size: clamp(1.02rem, 4.9vw, 1.42rem);
+        -webkit-text-stroke: 4.5px var(--text-dark);
+        margin-bottom: 4.5%;
+    }
+
+    .result-report-body,
+    .result-page[data-outcome="abam"] .result-report-body {
+        gap: 0.45rem;
+    }
+
+    .result-paragraph {
+        font-size: clamp(0.68rem, 3.1vw, 0.82rem);
+        line-height: 1.22;
+    }
+
+    .result-abam-wrapper {
+        width: 28%;
+        left: -6%;
+        top: 73%;
+    }
+
+    .result-tap-continue {
+        position: relative;
+        left: auto;
+        top: auto;
+        margin-top: 2.75rem;
+        font-size: 1rem;
+    }
+}
+
+
+/* ==========================================================================
+   Page 5 (Secret Reveal – secret.html)
+   Reuses the Page 3 confirmation layout; only text case and Abam pose differ.
+   ========================================================================== */
+.secret-bubble-text {
+    text-transform: none;
+    line-height: 1.12;
+}
+
+/* abamshh.png (bbox 615,210 → 2235,2430) positioned to match the reference
+   (hat x=561..922, top y=85 in the 1024x574 frame) */
+.secret-abam-img {
+    width: 133.4%;
+    left: -23.46%;
+    top: 6.55%;
+    bottom: auto;
+}
+
+/* ==========================================================================
+   Page 5 (Wrong Suspect – wrong.html) & Page 6 (Good Work – complete.html)
+   Centered spotlight layout shared with Page 2
+   ========================================================================== */
+.ending-page {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background-color: var(--bg-charcoal);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+}
+
+.ending-brand-header {
+    position: absolute;
+    top: 5.6%;
+    left: 4.0%;
+    z-index: 4;
+}
+
+.ending-stage {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 680px;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: center;
+    /* In reference 1024x561, Title starts at y=225px (40.1% of viewport height) */
+    padding: 39.8vh 1.25rem 4vh;
+}
+
+.ending-title {
+    font-family: 'Grooving', serif;
+    font-weight: normal;
+    font-size: clamp(1.6rem, 2.75vw, 2.55rem);
+    line-height: 1.05;
+    letter-spacing: 0.015em;
+    color: var(--cream-headline);
+    margin-bottom: clamp(10px, 2.3vh, 18px);
+}
+
+.ending-text {
+    font-family: 'Londrina Solid', sans-serif;
+    font-weight: 300;
+    font-size: clamp(0.76rem, 1.22vw, 1.05rem);
+    line-height: 1.24;
+    letter-spacing: 0.02em;
+    color: var(--text-white-cream);
+    margin-bottom: clamp(14px, 3.4vh, 26px);
+}
+
+.ending-text--wrap {
+    max-width: 25em;
+}
+
+.ending-btn {
+    appearance: none;
+    background-color: var(--bg-charcoal);
+    border: clamp(2.5px, 0.29vw, 3.5px) solid var(--cream-button);
+    padding: clamp(2.5px, 0.29vw, 3.5px);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.ending-btn-inner {
+    background-color: var(--cream-button);
+    color: var(--text-dark);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: clamp(170px, 18.9vw, 215px);
+    height: clamp(34px, 4.2vw, 44px);
+    padding: 0 clamp(16px, 1.8vw, 24px);
+    box-shadow: none;
+}
+
+.ending-btn-label {
+    font-family: 'Grooving', serif;
+    font-weight: normal;
+    font-size: clamp(0.95rem, 1.65vw, 1.4rem);
+    line-height: 1;
+    letter-spacing: 0.02em;
+    color: var(--text-dark);
+    text-transform: uppercase;
+    transform: translateY(0.04em);
+}
+
+.ending-btn-label--mixed {
+    text-transform: none;
+}
+
+@media (max-width: 1024px) and (min-width: 768px) {
+    .ending-title {
+        font-size: clamp(1.6rem, 3.4vw, 2.2rem);
+    }
+
+    .ending-text {
+        font-size: clamp(0.82rem, 1.5vw, 0.98rem);
+    }
+}
+
+@media (max-width: 767px) {
+    .ending-brand-header {
+        position: relative;
+        top: auto;
+        left: auto;
+        align-self: flex-start;
+        padding: 1.5rem 1.25rem 0;
+    }
+
+    .ending-stage {
+        min-height: auto;
+        flex: 1;
+        padding: 30vh 1.25rem 3rem;
+    }
+
+    .ending-title {
+        font-size: clamp(1.6rem, 7vw, 2.1rem);
+    }
+
+    .ending-text {
+        font-size: clamp(0.88rem, 3.7vw, 1rem);
+        max-width: 22em;
+    }
+
+    .ending-btn-inner {
+        min-width: 160px;
+    }
+
+    .ending-btn-label {
+        font-size: clamp(1rem, 4.3vw, 1.2rem);
+    }
+}

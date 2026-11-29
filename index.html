@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Missing Five – Final Verdict | Mister Potato Ghost Pepper</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+    <main id="app">
+        <!-- ======================================================================
+             PAGE 1: HOME / FINAL INVESTIGATION (#home)
+             ====================================================================== -->
+        <section class="page-section verdict-page" id="home" aria-label="Final Investigation">
+            <!-- Left Section: Logos, Storytelling, Headline, Supporting Text & CTA -->
+            <div class="left-section">
+                <header class="brand-header">
+                    <div class="logo-crop">
+                        <img src="assets/images/logo.png" alt="Mister Potato, Daebak, Ghost Pepper" class="brand-logo">
+                    </div>
+                </header>
+
+                <div class="verdict-content">
+                    <div class="story-intro">
+                        <p class="story-text">
+                            The evidence has been collected.<br>
+                            The suspects have been investigated.
+                        </p>
+                        <p class="story-text story-question">
+                            But one question remains unanswered.
+                        </p>
+                    </div>
+
+                    <h1 id="verdict-headline" class="verdict-headline">
+                        WHO STOLE THE TWO MISSING BOXES?
+                    </h1>
+
+                    <p class="supporting-text">
+                        It's time to submit your final accusation,<br>
+                        detective. Choose carefully. The fate of this<br>
+                        investigation rests in your hands.
+                    </p>
+
+                    <div class="cta-wrapper">
+                        <button type="button" class="verdict-btn" id="submitVerdictBtn">
+                            <span class="verdict-btn-inner">
+                                <span class="verdict-btn-label">SUBMIT YOUR VERDICT</span>
+                                <svg class="verdict-btn-arrow" viewBox="0 0 22 10" aria-hidden="true" focusable="false">
+                                    <line x1="0" y1="5" x2="17" y2="5" stroke="currentColor" stroke-width="1.7" />
+                                    <polygon points="15.5,2 21,5 15.5,8" fill="currentColor" />
+                                </svg>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Section: Interrogation Spotlight & Abam Illustration -->
+            <div class="right-section">
+                <div class="spotlight-scene" id="spotlightScene" data-state="off">
+                    <img
+                        src="assets/images/spotlight.png"
+                        alt=""
+                        class="spotlight-beam"
+                        id="spotlightBeam"
+                        aria-hidden="true"
+                    >
+                    <div class="character-stage">
+                        <img
+                            src="assets/images/abamdark.png"
+                            alt="Abam in the dark"
+                            class="abam-img abam-dark"
+                            id="abamDark"
+                        >
+                        <img
+                            src="assets/images/abamhome.png"
+                            alt="Abam illuminated under the spotlight"
+                            class="abam-img abam-lit"
+                            id="abamHome"
+                        >
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             PAGE 2: IDENTIFY THE CULPRIT (#identify)
+             ====================================================================== -->
+        <section class="page-section culprit-page" id="identify" aria-label="Identify The Culprit">
+            <!-- Top-Left Brand Logos -->
+            <header class="brand-header culprit-brand-header">
+                <button type="button" class="brand-link" id="brandBackHomeBtn" aria-label="Back to Final Investigation">
+                    <span class="logo-crop">
+                        <img src="assets/images/logo.png" alt="Mister Potato, Daebak, Ghost Pepper" class="brand-logo">
+                    </span>
+                </button>
+            </header>
+
+            <!-- Center Spotlight Background -->
+            <div class="center-spotlight-wrapper" aria-hidden="true">
+                <div class="center-spotlight-scene">
+                    <img
+                        src="assets/images/spotlight.png"
+                        alt=""
+                        class="center-spotlight-beam"
+                    >
+                </div>
+            </div>
+
+            <!-- Main Interactive Content Over Spotlight -->
+            <div class="culprit-stage">
+                <div class="culprit-intro">
+                    <h1 id="culprit-title" class="culprit-title">Identify The Culprit</h1>
+                    <p class="culprit-subtitle">
+                        After reviewing all the evidence,<br>
+                        who do you believe is responsible for<br>
+                        the missing shipment?
+                    </p>
+                </div>
+
+                <!-- Torn Paper Form Card -->
+                <div class="paper-card">
+                    <img
+                        src="assets/images/paper1.png"
+                        alt=""
+                        class="paper-card-bg"
+                        aria-hidden="true"
+                    >
+                    <form class="accusation-form" id="accusationForm" novalidate>
+                        <p class="paper-prompt">ENTER THE SUSPECT'S NAME BELOW</p>
+                        <h2 class="paper-heading">YOUR FINAL ACCUSATION</h2>
+
+                        <div class="input-wrapper">
+                            <label for="suspectNameInput" class="sr-only">Suspect's Name</label>
+                            <input
+                                type="text"
+                                id="suspectNameInput"
+                                name="suspectName"
+                                class="suspect-input"
+                                placeholder="Enter suspect's name..."
+                                autocomplete="off"
+                                aria-describedby="suspectValidationError"
+                            >
+                            <p
+                                id="suspectValidationError"
+                                class="validation-error-msg"
+                                role="alert"
+                                aria-live="assertive"
+                                hidden
+                            ></p>
+                        </div>
+
+                        <div class="accusation-cta-wrapper">
+                            <button
+                                type="submit"
+                                class="accusation-btn"
+                                id="submitAccusationBtn"
+                                disabled
+                                aria-disabled="true"
+                            >
+                                <span class="accusation-btn-inner">
+                                    <span class="accusation-btn-label">SUBMIT ACCUSATION</span>
+                                    <svg class="accusation-btn-arrow" viewBox="0 0 22 10" aria-hidden="true" focusable="false">
+                                        <line x1="0" y1="5" x2="17" y2="5" stroke="currentColor" stroke-width="1.7" />
+                                        <polygon points="15.5,2 21,5 15.5,8" fill="currentColor" />
+                                    </svg>
+                                </span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             PAGE 3: FINAL ACCUSATION CONFIRMATION (#confirm)
+             ====================================================================== -->
+        <section class="page-section confirm-page" id="confirm" tabindex="0" aria-label="Final accusation confirmation. Tap anywhere to continue.">
+            <!-- Top-Left Brand Logos -->
+            <header class="brand-header confirm-brand-header">
+                <div class="logo-crop">
+                    <img src="assets/images/logo.png" alt="Mister Potato, Daebak, Ghost Pepper" class="brand-logo">
+                </div>
+            </header>
+
+            <!-- Left Area: Cream Speech Bubble & Tap to Continue -->
+            <div class="confirm-left-section" aria-live="polite">
+                <div class="speech-bubble-group">
+                    <div class="speech-bubble-container">
+                        <svg
+                            class="speech-bubble-svg"
+                            viewBox="0 0 444 201"
+                            preserveAspectRatio="none"
+                            aria-hidden="true"
+                            focusable="false"
+                        >
+                            <ellipse cx="213" cy="100.5" rx="213" ry="100.5" fill="#F4E7BB" />
+                            <path d="M 416 128 L 442 162 Q 445 166 439 167 L 370 165 Z" fill="#F4E7BB" />
+                        </svg>
+
+                        <h1 class="speech-bubble-text" id="accusationBubbleText">
+                            <span class="bubble-prefix">IT HAS TO BE</span>
+                            <span class="bubble-suspect" id="accusationSuspectDisplay"></span>
+                        </h1>
+                    </div>
+
+                    <p class="tap-continue-text" id="tapToContinueText">tap to continue</p>
+                </div>
+            </div>
+
+            <!-- Right Area: Zoomed Spotlight & Pointing Abam Illustration -->
+            <div class="confirm-right-section">
+                <div class="confirm-spotlight-stage">
+                    <img
+                        src="assets/images/spotlight.png"
+                        alt=""
+                        class="confirm-spotlight-beam"
+                        aria-hidden="true"
+                    >
+                    <img
+                        src="assets/images/abampoint.png"
+                        alt="Abam pointing at you"
+                        class="confirm-abam-img"
+                    >
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             PAGE 4: INVESTIGATION RESULT (#result)
+             ====================================================================== -->
+        <section
+            class="page-section result-page"
+            id="result"
+            data-outcome=""
+            data-typing-complete="false"
+            aria-label="Investigation Case Report"
+            aria-live="polite"
+        >
+            <!-- Top-Left Brand Logos -->
+            <header class="brand-header result-brand-header">
+                <div class="logo-crop">
+                    <img src="assets/images/logo.png" alt="Mister Potato, Daebak, Ghost Pepper" class="brand-logo">
+                </div>
+            </header>
+
+            <!-- Center Spotlight Behind the Paper -->
+            <div class="result-spotlight-wrapper" aria-hidden="true">
+                <div class="result-spotlight-scene">
+                    <img
+                        src="assets/images/spotlight.png"
+                        alt=""
+                        class="result-spotlight-beam"
+                    >
+                </div>
+            </div>
+
+            <!-- Main Report Stage: Paper, Typewriter Content, Abam Bottom-Left, Stamp Bottom-Right & Tap to Continue -->
+            <div class="result-stage">
+                <div class="result-paper-wrapper">
+                    <!-- Torn Cream Paper Card -->
+                    <article class="result-paper-card" id="resultPaperCard">
+                        <img
+                            src="assets/images/paper2.png"
+                            alt=""
+                            class="result-paper-bg"
+                            aria-hidden="true"
+                        >
+
+                        <!-- Typewriter Text Content Container -->
+                        <div class="result-report-content" id="resultReportContent">
+                            <!-- Heading (shown for the 3 failed investigation outcomes) -->
+                            <h1 class="result-report-heading" id="resultReportHeading">CASE UPDATE: INVESTIGATION FAILED</h1>
+
+                            <!-- Body Paragraphs (populated and animated character by character) -->
+                            <div class="result-report-body" id="resultReportBody"></div>
+                        </div>
+
+                        <!-- Case Status Stamp (Revealed after typing animation completes) -->
+                        <div class="result-stamp-wrapper" id="resultStampWrapper" aria-hidden="true">
+                            <div class="result-stamp-crop" id="resultStampCrop">
+                                <img
+                                    src="assets/images/case%20unresolved.png"
+                                    alt="CASE STATUS: UNRESOLVED"
+                                    class="result-stamp-img"
+                                    id="resultStampImg"
+                                >
+                            </div>
+                        </div>
+
+                        <!-- Abam Shocked Illustration at Bottom-Left of Paper -->
+                        <div class="result-abam-wrapper" aria-hidden="true">
+                            <img
+                                src="assets/images/abamshock.png"
+                                alt=""
+                                class="result-abam-img"
+                            >
+                        </div>
+                    </article>
+
+                    <!-- Tap to Continue Instruction (to the right of the paper on desktop, below on mobile) -->
+                    <p class="result-tap-continue" id="resultTapContinue" aria-hidden="true">
+                        tap to continue
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             PAGE 5A: WRONG SUSPECT (#wrong)
+             ====================================================================== -->
+        <section class="page-section ending-page" id="wrong" aria-label="Wrong Suspect">
+            <header class="brand-header ending-brand-header">
+                <div class="logo-crop">
+                    <img src="assets/images/logo.png" alt="Mister Potato, Daebak, Ghost Pepper" class="brand-logo">
+                </div>
+            </header>
+
+            <div class="center-spotlight-wrapper" aria-hidden="true">
+                <div class="center-spotlight-scene">
+                    <img src="assets/images/spotlight.png" alt="" class="center-spotlight-beam">
+                </div>
+            </div>
+
+            <div class="ending-stage">
+                <h1 id="wrong-title" class="ending-title">Wrong Suspect...</h1>
+                <p class="ending-text">
+                    The name you entered is not the culprit.<br>
+                    Please check your evidence and try again.
+                </p>
+                <button type="button" class="verdict-btn ending-btn" id="retryBtn">
+                    <span class="verdict-btn-inner ending-btn-inner">
+                        <span class="verdict-btn-label ending-btn-label ending-btn-label--mixed">Retry</span>
+                    </span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             PAGE 5B: SECRET REVEAL (#secret)
+             ====================================================================== -->
+        <section class="page-section confirm-page secret-page" id="secret" tabindex="0" aria-label="Secret reveal. Tap anywhere to continue.">
+            <header class="brand-header confirm-brand-header">
+                <div class="logo-crop">
+                    <img src="assets/images/logo.png" alt="Mister Potato, Daebak, Ghost Pepper" class="brand-logo">
+                </div>
+            </header>
+
+            <div class="confirm-left-section">
+                <div class="speech-bubble-group">
+                    <div class="speech-bubble-container">
+                        <svg class="speech-bubble-svg" viewBox="0 0 444 201" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                            <ellipse cx="213" cy="100.5" rx="213" ry="100.5" fill="#F4E7BB" />
+                            <path d="M 416 128 L 442 162 Q 445 166 439 167 L 370 165 Z" fill="#F4E7BB" />
+                        </svg>
+
+                        <h1 class="speech-bubble-text secret-bubble-text">
+                            <span class="bubble-prefix">SHHH</span>
+                            <span class="bubble-suspect">This stays between<br>you and me okay?</span>
+                        </h1>
+                    </div>
+
+                    <p class="tap-continue-text">tap to continue</p>
+                </div>
+            </div>
+
+            <div class="confirm-right-section">
+                <div class="confirm-spotlight-stage">
+                    <img src="assets/images/spotlight.png" alt="" class="confirm-spotlight-beam" aria-hidden="true">
+                    <img src="assets/images/abamshh.png" alt="Abam holding a finger to his lips" class="confirm-abam-img secret-abam-img">
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             PAGE 6: FINAL COMPLETION – GOOD WORK, DETECTIVE! (#complete)
+             ====================================================================== -->
+        <section class="page-section ending-page" id="complete" aria-label="Investigation Complete">
+            <header class="brand-header ending-brand-header">
+                <div class="logo-crop">
+                    <img src="assets/images/logo.png" alt="Mister Potato, Daebak, Ghost Pepper" class="brand-logo">
+                </div>
+            </header>
+
+            <div class="center-spotlight-wrapper" aria-hidden="true">
+                <div class="center-spotlight-scene">
+                    <img src="assets/images/spotlight.png" alt="" class="center-spotlight-beam">
+                </div>
+            </div>
+
+            <div class="ending-stage">
+                <h1 id="complete-title" class="ending-title">Good Work Detective!</h1>
+                <p class="ending-text ending-text--wrap">
+                    You've successfully uncovered the truth<br>
+                    behind the missing shipment. We'll see you in<br>
+                    the next investigation!
+                </p>
+                <div class="cta-wrapper">
+                    <button type="button" class="verdict-btn ending-btn" id="backHomeBtn">
+                        <span class="verdict-btn-inner ending-btn-inner">
+                            <span class="verdict-btn-label ending-btn-label">BACK TO HOME</span>
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="assets/js/script.js"></script>
+</body>
+
+</html>
