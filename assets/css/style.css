@@ -1436,21 +1436,25 @@ body {
 .result-report-heading {
     font-family: 'Grooving', serif;
     font-weight: normal;
-    font-size: clamp(1.35rem, 2.75vw, 2.5rem);
-    line-height: 1.05;
-    letter-spacing: 0.05em;
+    font-size: clamp(1.15rem, 2.1vw, 1.85rem);
+    line-height: 1.15;
+    letter-spacing: 0.08em;
     color: var(--cream-headline);
     text-transform: uppercase;
     white-space: nowrap;
     margin-bottom: 5.2%;
     paint-order: stroke fill;
-    -webkit-text-stroke: clamp(6px, 0.72vw, 9px) var(--text-dark);
+    -webkit-text-stroke: clamp(4px, 0.45vw, 6px) var(--text-dark);
     stroke-linejoin: round;
     text-shadow:
-        -1px -1px 0 var(--text-dark),
-         1px -1px 0 var(--text-dark),
-        -1px  1px 0 var(--text-dark),
-         1px  1px 0 var(--text-dark);
+        -1.5px -1.5px 0 var(--text-dark),
+         1.5px -1.5px 0 var(--text-dark),
+        -1.5px  1.5px 0 var(--text-dark),
+         1.5px  1.5px 0 var(--text-dark),
+         0 -2px 0 var(--text-dark),
+         0 2px 0 var(--text-dark),
+        -2px 0 0 var(--text-dark),
+         2px 0 0 var(--text-dark);
 }
 
 .result-report-heading[hidden] {
@@ -1604,7 +1608,9 @@ body {
     }
 
     .result-report-heading {
-        font-size: clamp(1.15rem, 2.75vw, 1.65rem);
+        font-size: clamp(1.05rem, 2.2vw, 1.45rem);
+        -webkit-text-stroke: 4.5px var(--text-dark);
+        letter-spacing: 0.07em;
     }
 
     .result-paragraph {
@@ -1656,8 +1662,9 @@ body {
     }
 
     .result-report-heading {
-        font-size: clamp(1.02rem, 4.9vw, 1.42rem);
-        -webkit-text-stroke: 4.5px var(--text-dark);
+        font-size: clamp(0.92rem, 4.2vw, 1.25rem);
+        -webkit-text-stroke: 3.5px var(--text-dark);
+        letter-spacing: 0.06em;
         margin-bottom: 4.5%;
     }
 
