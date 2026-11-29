@@ -1432,29 +1432,48 @@ body {
     padding: 6.4% 7.5% 16%;
 }
 
-/* Outlined Grooving Title: "CASE UPDATE: INVESTIGATION FAILED" */
+/* Outlined Grooving Title: "Case Update: Investigation Failed" */
 .result-report-heading {
+    position: relative;
+    display: inline-block;
     font-family: 'Grooving', serif;
     font-weight: normal;
-    font-size: clamp(1.15rem, 2.1vw, 1.85rem);
-    line-height: 1.15;
-    letter-spacing: 0.08em;
+    font-size: clamp(1.55rem, 3.0vw, 2.7rem);
+    line-height: 1.05;
+    letter-spacing: 0.012em;
     color: var(--cream-headline);
-    text-transform: uppercase;
+    text-transform: none;
     white-space: nowrap;
     margin-bottom: 5.2%;
+}
+
+.heading-stroke-layer {
+    position: relative;
+    z-index: 1;
+    display: block;
+    color: var(--text-dark);
+    -webkit-text-stroke: clamp(7px, 0.95vw, 13px) var(--text-dark);
     paint-order: stroke fill;
-    -webkit-text-stroke: clamp(4px, 0.45vw, 6px) var(--text-dark);
     stroke-linejoin: round;
     text-shadow:
-        -1.5px -1.5px 0 var(--text-dark),
-         1.5px -1.5px 0 var(--text-dark),
-        -1.5px  1.5px 0 var(--text-dark),
-         1.5px  1.5px 0 var(--text-dark),
-         0 -2px 0 var(--text-dark),
-         0 2px 0 var(--text-dark),
-        -2px 0 0 var(--text-dark),
-         2px 0 0 var(--text-dark);
+        -2px -2px 0 var(--text-dark),
+         2px -2px 0 var(--text-dark),
+        -2px  2px 0 var(--text-dark),
+         2px  2px 0 var(--text-dark),
+         0   -2.5px 0 var(--text-dark),
+         0    2.5px 0 var(--text-dark),
+        -2.5px 0 0 var(--text-dark),
+         2.5px 0 0 var(--text-dark);
+}
+
+.heading-fill-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: block;
+    color: var(--cream-headline);
+    -webkit-text-stroke: 0;
+    text-shadow: none;
 }
 
 .result-report-heading[hidden] {
@@ -1608,9 +1627,12 @@ body {
     }
 
     .result-report-heading {
-        font-size: clamp(1.05rem, 2.2vw, 1.45rem);
-        -webkit-text-stroke: 4.5px var(--text-dark);
-        letter-spacing: 0.07em;
+        font-size: clamp(1.38rem, 3.0vw, 2.05rem);
+        letter-spacing: 0.012em;
+    }
+
+    .heading-stroke-layer {
+        -webkit-text-stroke: 8px var(--text-dark);
     }
 
     .result-paragraph {
@@ -1662,10 +1684,13 @@ body {
     }
 
     .result-report-heading {
-        font-size: clamp(0.92rem, 4.2vw, 1.25rem);
-        -webkit-text-stroke: 3.5px var(--text-dark);
-        letter-spacing: 0.06em;
+        font-size: clamp(1.12rem, 5.2vw, 1.55rem);
+        letter-spacing: 0.012em;
         margin-bottom: 4.5%;
+    }
+
+    .heading-stroke-layer {
+        -webkit-text-stroke: 6.5px var(--text-dark);
     }
 
     .result-report-body,

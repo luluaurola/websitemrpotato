@@ -51,7 +51,7 @@
         courier: {
             outcomeKey: 'courier',
             resolved: false,
-            heading: 'CASE UPDATE: INVESTIGATION FAILED',
+            heading: 'Case Update: Investigation Failed',
             stampSrc: 'assets/images/case%20unresolved.png',
             stampAlt: 'CASE STATUS: UNRESOLVED',
             paragraphs: [
@@ -88,7 +88,7 @@
         security: {
             outcomeKey: 'security',
             resolved: false,
-            heading: 'CASE UPDATE: INVESTIGATION FAILED',
+            heading: 'Case Update: Investigation Failed',
             stampSrc: 'assets/images/case%20unresolved.png',
             stampAlt: 'CASE STATUS: UNRESOLVED',
             paragraphs: [
@@ -125,7 +125,7 @@
         loading_worker: {
             outcomeKey: 'loading_worker',
             resolved: false,
-            heading: 'CASE UPDATE: INVESTIGATION FAILED',
+            heading: 'Case Update: Investigation Failed',
             stampSrc: 'assets/images/case%20unresolved.png',
             stampAlt: 'CASE STATUS: UNRESOLVED',
             paragraphs: [
@@ -524,6 +524,43 @@
         return charSpans;
     }
 
+    /**
+     * Builds dual-layer (stroke behind fill) character spans for the outlined report heading
+     * so adjacent character strokes merge cleanly in the background and never overlap onto the cream fill.
+     */
+    function prepareHeadingTypewriterSpans(headingEl, text) {
+        headingEl.innerHTML = '';
+
+        const strokeLayer = document.createElement('span');
+        strokeLayer.className = 'heading-stroke-layer';
+        strokeLayer.setAttribute('aria-hidden', 'true');
+
+        const fillLayer = document.createElement('span');
+        fillLayer.className = 'heading-fill-layer';
+
+        const strokeSpans = prepareTypewriterSpans(strokeLayer, text);
+        const fillSpans = prepareTypewriterSpans(fillLayer, text);
+
+        headingEl.appendChild(strokeLayer);
+        headingEl.appendChild(fillLayer);
+
+        const pairedChars = [];
+        for (let i = 0; i < fillSpans.length; i++) {
+            const sSpan = strokeSpans[i];
+            const fSpan = fillSpans[i];
+            pairedChars.push({
+                classList: {
+                    add: function (cls) {
+                        if (sSpan) sSpan.classList.add(cls);
+                        if (fSpan) fSpan.classList.add(cls);
+                    }
+                }
+            });
+        }
+
+        return pairedChars;
+    }
+
     function startResultReportSequence() {
         const resultPage = document.getElementById('result');
         const headingEl = document.getElementById('resultReportHeading');
@@ -555,7 +592,7 @@
 
         if (report.heading) {
             headingEl.hidden = false;
-            const headingChars = prepareTypewriterSpans(headingEl, report.heading);
+            const headingChars = prepareHeadingTypewriterSpans(headingEl, report.heading);
             if (headingChars.length > 0) {
                 typingBlocks.push(headingChars);
             }
