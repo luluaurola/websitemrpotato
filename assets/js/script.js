@@ -591,6 +591,28 @@
             resultPage.setAttribute('tabindex', '0');
         }
 
+        // Expose skip function for user interaction
+        state.skipTypingSequence = function () {
+            if (state.isTypingComplete) return false;
+
+            // Stop timer
+            if (state.typewriterTimerId !== null) {
+                window.clearTimeout(state.typewriterTimerId);
+                state.typewriterTimerId = null;
+            }
+
+            // Immediately reveal all characters across all blocks
+            for (let b = 0; b < typingBlocks.length; b++) {
+                const block = typingBlocks[b];
+                for (let c = 0; c < block.length; c++) {
+                    block[c].classList.add('is-typed');
+                }
+            }
+
+            finishTypingSequence();
+            return true;
+        };
+
         function typeNextStep() {
             if (currentBlockIndex >= typingBlocks.length) {
                 finishTypingSequence();
@@ -622,11 +644,30 @@
         const resultPage = document.getElementById('result');
         if (!resultPage) return;
 
-        function handleResultContinue() {
+        let lastSkipTimestamp = 0;
+
+        function handleResultInteraction(event) {
+            // Rule: If typing is not complete, FIRST tap skips animation
             if (!state.isTypingComplete || resultPage.dataset.typingComplete !== 'true') {
+                if (typeof state.skipTypingSequence === 'function') {
+                    const didSkip = state.skipTypingSequence();
+                    if (didSkip) {
+                        lastSkipTimestamp = Date.now();
+                        if (event) {
+                            event.preventDefault();
+                            event.stopPropagation();
+                        }
+                        return;
+                    }
+                }
+            }
+
+            // Guard against accidental double trigger on the same tap/click
+            if (Date.now() - lastSkipTimestamp < 300) {
                 return;
             }
 
+            // Rule: SECOND tap after typing is complete continues to next page
             const outcomeKey = state.validatedIdentity ? state.validatedIdentity.outcome : '';
             if (outcomeKey === 'abam') {
                 showSection('secret');
@@ -635,12 +676,11 @@
             }
         }
 
-        resultPage.addEventListener('click', handleResultContinue);
+        resultPage.addEventListener('click', handleResultInteraction);
         resultPage.addEventListener('keydown', function (event) {
             if (event.key === 'Enter' || event.key === ' ') {
-                if (!state.isTypingComplete) return;
                 event.preventDefault();
-                handleResultContinue();
+                handleResultInteraction(event);
             }
         });
     }
