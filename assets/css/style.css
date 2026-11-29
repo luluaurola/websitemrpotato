@@ -1432,38 +1432,53 @@ body {
     padding: 6.4% 7.5% 16%;
 }
 
-/* Outlined Grooving Title: "Case Update: Investigation Failed" */
+/* Outlined Grooving Title: "CASE UPDATE: INVESTIGATION FAILED" */
 .result-report-heading {
     position: relative;
     display: inline-block;
     font-family: 'Grooving', serif;
     font-weight: normal;
-    font-size: clamp(1.55rem, 3.0vw, 2.7rem);
-    line-height: 1.05;
-    letter-spacing: 0.012em;
+    font-size: clamp(1.36rem, min(2.65vw, 4.65vh), 2.4rem);
+    line-height: 1.08;
+    letter-spacing: 0.03em;
+    word-spacing: 0.05em;
     color: var(--cream-headline);
-    text-transform: none;
+    text-transform: uppercase;
     white-space: nowrap;
     margin-bottom: 5.2%;
+    -webkit-font-smoothing: subpixel-antialiased;
+    text-rendering: geometricPrecision;
 }
 
+/* Back stroke layer uses smooth vector -webkit-text-stroke (0.22em -> 0.11em outer radius),
+   while interior text-shadows at 0.03em and 0.055em (< 0.11em, so 100% inside the outer vector edge)
+   completely plug the non-zero winding hole inside small circular contours like the colon ":" */
 .heading-stroke-layer {
     position: relative;
     z-index: 1;
     display: block;
     color: var(--text-dark);
-    -webkit-text-stroke: clamp(7px, 0.95vw, 13px) var(--text-dark);
+    -webkit-text-stroke: 0.22em var(--text-dark);
     paint-order: stroke fill;
     stroke-linejoin: round;
+    stroke-linecap: round;
     text-shadow:
-        -2px -2px 0 var(--text-dark),
-         2px -2px 0 var(--text-dark),
-        -2px  2px 0 var(--text-dark),
-         2px  2px 0 var(--text-dark),
-         0   -2.5px 0 var(--text-dark),
-         0    2.5px 0 var(--text-dark),
-        -2.5px 0 0 var(--text-dark),
-         2.5px 0 0 var(--text-dark);
+        -0.028em -0.028em 0 var(--text-dark),
+         0.028em -0.028em 0 var(--text-dark),
+        -0.028em  0.028em 0 var(--text-dark),
+         0.028em  0.028em 0 var(--text-dark),
+         0       -0.032em 0 var(--text-dark),
+         0        0.032em 0 var(--text-dark),
+        -0.032em  0       0 var(--text-dark),
+         0.032em  0       0 var(--text-dark),
+        -0.042em -0.042em 0 var(--text-dark),
+         0.042em -0.042em 0 var(--text-dark),
+        -0.042em  0.042em 0 var(--text-dark),
+         0.042em  0.042em 0 var(--text-dark),
+         0       -0.058em 0 var(--text-dark),
+         0        0.058em 0 var(--text-dark),
+        -0.058em  0       0 var(--text-dark),
+         0.058em  0       0 var(--text-dark);
 }
 
 .heading-fill-layer {
@@ -1472,7 +1487,7 @@ body {
     z-index: 2;
     display: block;
     color: var(--cream-headline);
-    -webkit-text-stroke: 0;
+    -webkit-text-stroke: 0.012em var(--cream-headline);
     text-shadow: none;
 }
 
@@ -1627,12 +1642,12 @@ body {
     }
 
     .result-report-heading {
-        font-size: clamp(1.38rem, 3.0vw, 2.05rem);
-        letter-spacing: 0.012em;
+        font-size: clamp(1.25rem, min(3.0vw, 4.35vh), 1.88rem);
+        letter-spacing: 0.03em;
     }
 
     .heading-stroke-layer {
-        -webkit-text-stroke: 8px var(--text-dark);
+        -webkit-text-stroke: 0.22em var(--text-dark);
     }
 
     .result-paragraph {
@@ -1684,13 +1699,13 @@ body {
     }
 
     .result-report-heading {
-        font-size: clamp(1.12rem, 5.2vw, 1.55rem);
-        letter-spacing: 0.012em;
+        font-size: clamp(1.02rem, 4.7vw, 1.42rem);
+        letter-spacing: 0.03em;
         margin-bottom: 4.5%;
     }
 
     .heading-stroke-layer {
-        -webkit-text-stroke: 6.5px var(--text-dark);
+        -webkit-text-stroke: 0.22em var(--text-dark);
     }
 
     .result-report-body,

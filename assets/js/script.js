@@ -51,7 +51,7 @@
         courier: {
             outcomeKey: 'courier',
             resolved: false,
-            heading: 'Case Update: Investigation Failed',
+            heading: 'CASE UPDATE: INVESTIGATION FAILED',
             stampSrc: 'assets/images/case%20unresolved.png',
             stampAlt: 'CASE STATUS: UNRESOLVED',
             paragraphs: [
@@ -88,7 +88,7 @@
         security: {
             outcomeKey: 'security',
             resolved: false,
-            heading: 'Case Update: Investigation Failed',
+            heading: 'CASE UPDATE: INVESTIGATION FAILED',
             stampSrc: 'assets/images/case%20unresolved.png',
             stampAlt: 'CASE STATUS: UNRESOLVED',
             paragraphs: [
@@ -125,7 +125,7 @@
         loading_worker: {
             outcomeKey: 'loading_worker',
             resolved: false,
-            heading: 'Case Update: Investigation Failed',
+            heading: 'CASE UPDATE: INVESTIGATION FAILED',
             stampSrc: 'assets/images/case%20unresolved.png',
             stampAlt: 'CASE STATUS: UNRESOLVED',
             paragraphs: [
